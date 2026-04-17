@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Debut of Germaine Elijah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --dark-red-base: #1a0000;
+            --dark-red-light: #2D0000;
+            --gold: #D4AF37;
+            --gold-soft: #F3E5AB;
+            --white: #FFFFFF;
+            --transition-royal: all 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background: linear-gradient(rgba(26, 0, 0, 0.75), rgba(26, 0, 0, 0.75)), 
+                        url('ddeb3abe961b6bd0a0f4587ccced93d6.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--gold-soft); 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        #bg-canvas { 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%; 
+            pointer-events: none; z-index: -1; overflow: hidden; 
+            opacity: 0; transition: opacity 3s ease;
+        }
+        .petal { position: absolute; background-color: #990000; border-radius: 150% 0 150% 0;
+            animation: fall linear infinite; opacity: 0.8; }
+        
+        .gold-dust { 
+            position: absolute;
+            background-color: var(--gold); 
+            border-radius: 50%; 
+            box-shadow: 0 0 5px var(--gold);
+            opacity: 0; 
+            animation: twinkle linear forwards;
+        }
+        
+        @keyframes fall { 
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } 
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.3); }
+        }
+
+        #section1 { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('0f29cdfd-2db4-4e53-8067-bdf476510efa.jpg') no-repeat center center;
+            background-size: cover;
+            transition: opacity 2.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            z-index: 100; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .word {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold-soft);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0;
+            margin: 0 10px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+        }
+
+        .word.script {
+            font-family: 'Great Vibes', cursive;
+            text-transform: none;
+            font-size: 3.5rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+        }
+
+        .name-group .word {
+            animation: nameSequence 3.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .celebration-group .word {
+            animation: wordFadeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: 3.8s; 
+        }
+
+        @keyframes nameSequence {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(15px); }
+            25% { opacity: 1; transform: translateY(0); filter: blur(0); }
+            75% { opacity: 1; transform: translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-30px); filter: blur(15px); }
+        }
+
+        @keyframes wordFadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); filter: blur(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            width: 60px;
+            height: 60px;
+            background: var(--dark-red-light);
+            border: none; 
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: floatingPulse 4s infinite ease-in-out;
+        }
+        .music-control i { color: var(--gold); font-size: 1.5rem; }
+        .music-control:hover { transform: scale(1.15) rotate(15deg); box-shadow: 0 0 25px var(--gold); }
+        
+        @keyframes floatingPulse {
+            0% { transform: translateY(0); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+            50% { transform: translateY(-12px); box-shadow: 0 20px 35px rgba(212, 175, 55, 0.3); }
+            100% { transform: translateY(0); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        }
+
+        .horizontal-divider {
+            width: 100%;
+            max-width: 300px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 40px auto;
+        }
+
+        .heading-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .line-segment {
+            height: 1px;
+            flex-grow: 1;
+            max-width: 100px;
+            background: linear-gradient(to right, transparent, var(--gold));
+        }
+        .line-segment.right {
+            background: linear-gradient(to left, transparent, var(--gold));
+        }
+
+        .date-divider, .gallery-divider, .program-divider, .timeline-divider {
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 10px auto 30px auto;
+        }
+
+        .timeline-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 40px auto;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 100%;
+            margin-bottom: 50px;
+            display: flex;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--dark-red-base);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            color: var(--gold);
+            font-size: 1.2rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: var(--transition-royal);
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 0 20px;
+        }
+
+        .timeline-item:nth-child(odd) { justify-content: flex-start; }
+        .timeline-item:nth-child(even) { justify-content: flex-end; }
+
+        .timeline-item:nth-child(odd) .timeline-content { text-align: right; }
+        .timeline-item:nth-child(even) .timeline-content { text-align: left; }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .timeline-content p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .reveal { 
+            opacity: 0;
+            transform: translateY(40px); 
+            filter: blur(8px);
+            transition: var(--transition-royal); 
+            will-change: transform, opacity, filter;
+        }
+        .reveal.active { 
+            opacity: 1;
+            transform: translateY(0); 
+            filter: blur(0px);
+        }
+
+        section { position: relative; min-height: 100vh; display: flex;
+            flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; text-align: center;
+        }
+        h1, .script { font-family: 'Great Vibes', cursive; color: var(--gold); }
+        h2 { font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 4px; color: var(--gold); }
+
+        .hero-name { 
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem; 
+            margin: 15px 0; 
+            letter-spacing: 1px;
+            font-weight: 400;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+
+        .hero-date { margin-bottom: 30px; }
+        .hero-frame { margin: 50px 0 !important; border: none !important; outline: none !important; }
+        
+        .hero-script { 
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem; 
+            margin-bottom: 50px; 
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .hero-venue-block { margin-top: 50px; }
+        .hero-venue-text { margin: 20px 0 30px 0; letter-spacing: 1px; line-height: 1.6; }
+
+        .countdown-wrap { 
+            margin: 60px 0;
+            display: inline-block; 
+            width: 100%;
+            max-width: 800px;
+            padding: 80px 40px 60px 40px;
+            position: relative;
+            background: linear-gradient(rgba(26, 0, 0, 0.6), rgba(26, 0, 0, 0.6)), 
+                        url('46d23884-6952-4339-ae32-a16740ec17f9.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 30px;
+            box-shadow: none; 
+            border: none;
+        }
+        .countdown { 
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            gap: 0;
+            padding-bottom: 25px; 
+        }
+        .count-unit { 
+            padding: 0 20px;
+            min-width: 90px; 
+            transition: 0.5s; 
+        }
+        .divider { 
+            width: 1.5px;
+            height: 40px;
+            background: var(--gold);
+            opacity: 0.6;
+            flex-shrink: 0; 
+        }
+        .count-num { 
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: bold; 
+            display: block; 
+            font-family: 'Playfair Display', serif; 
+        }
+        .count-label { 
+            font-size: 0.7rem;
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            color: var(--gold-soft); 
+            opacity: 0.9; 
+        }
+
+        .countdown-footer-line {
+            width: 100%;
+            max-width: 400px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        #video-feature { background: rgba(0,0,0,0.3); }
+        .video-container {
+            width: 100%;
+            max-width: 900px; 
+            margin: 40px auto; position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8); overflow: hidden;
+            background: #000;
+        }
+        .video-container video { width: 100%; display: block; }
+
+        .gallery-container {
+            width: 100vw;
+            margin-top: 20px;
+            overflow-x: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            cursor: grab;
+        }
+
+        .gallery-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0;
+            will-change: transform;
+        }
+
+        .gallery-item {
+            display: inline-block;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .size-v { width: 200px; height: 300px; }
+        .size-h { width: 320px; height: 215px; }
+        .size-sq { width: 250px; height: 250px; }
+
+        .program-list { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 450px;
+            margin-top: 40px; }
+        .program-card {
+            background: rgba(0,0,0,0.5);
+            border: none; 
+            padding: 25px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 25px; 
+            transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1); 
+            text-align: left;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .program-card:hover { 
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(212, 175, 55, 0.15); 
+            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.2);
+        }
+
+        .gold-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold);
+            padding: 16px 45px; text-transform: uppercase; letter-spacing: 3px; cursor: pointer; transition: 0.5s; text-decoration: none; display: inline-block; font-size: 0.9rem; position: relative;
+            overflow: hidden; }
+        .gold-btn:hover { background: var(--gold); color: var(--dark-red-base); transform: translateY(-4px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); }
+
+        .rsvp-form { max-width: 450px; width: 100%; margin-top: 30px; display: flex; flex-direction: column;
+            gap: 15px; }
+        .rsvp-form input, .rsvp-form select { 
+            width: 100%;
+            padding: 15px; 
+            background: rgba(255, 255, 255, 0.05); 
+            border: none; color: var(--gold-soft);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; transition: 0.4s;
+        }
+        .rsvp-form input:focus, .rsvp-form select:focus { outline: none; background: rgba(212, 175, 55, 0.15); }
+
+        .modal { 
+            display: none;
+            position: fixed; z-index: 1000; left: 0; top: 0; 
+            width: 100%; height: 100%; background: rgba(0,0,0,0.92); 
+            justify-content: center; align-items: center; 
+            perspective: 2000px;
+            backdrop-filter: blur(12px);
+        }
+        .modal-content { 
+            background: linear-gradient(rgba(26, 0, 0, 0.6), rgba(26, 0, 0, 0.6)), url('8655c3c7d1c4c2ff7288721f6dcd5963.jpg');
+            background-size: cover;
+            background-position: center;
+            border: none;
+            padding: 50px 40px; 
+            width: 90%; max-width: 480px; position: relative;
+            transform-origin: center top;
+            transform: rotateX(-100deg) scale(0.8) translateY(-50px);
+            opacity: 0; transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.8s ease;
+            box-shadow: 0 30px 60px rgba(0,0,0,1);
+            border-radius: 30px;
+        }
+        .modal.active .modal-content { transform: rotateX(0deg) scale(1) translateY(0);
+            opacity: 1; }
+        
+        #modalList { 
+            list-style: none;
+            padding: 0; 
+            text-align: center;
+            line-height: 2.2;
+            font-size: 1.15rem; 
+            max-height: 60vh; 
+            overflow-y: auto; 
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        #modalList::-webkit-scrollbar { display: none; }
+        #modalList li { text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+
+        .gold-frame { border: none; outline: none; background: #000; width: 100%; transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .gold-frame img { width: 100%;
+            height: 100%; object-fit: cover; display: block; }
+        .gold-frame:hover { transform: scale(1.03); }
+
+        .info-card { background: rgba(0,0,0,0.3); padding: 40px; max-width: 600px; margin: 0 auto;
+            border-radius: 20px; line-height: 1.8; }
+
+        .palette-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .color-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .color-circle:hover { transform: scale(1.3) translateY(-5px); }
+
+        #main-content { display: none; opacity: 0; transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        @media (max-width: 768px) {
+            .timeline-container::before { 
+                left: 50%; 
+                transform: translateX(-50%);
+            }
+            .timeline-icon { 
+                left: 50%; 
+                transform: translateX(-50%);
+            }
+            .timeline-content {
+                width: 45%;
+                padding: 0 10px;
+            }
+            .timeline-item:nth-child(odd) .timeline-content {
+                text-align: right;
+            }
+            .timeline-item:nth-child(even) .timeline-content {
+                text-align: left;
+            }
+            .timeline-content h3 { font-size: 0.85rem; }
+            .timeline-content p { font-size: 0.7rem; }
+            .timeline-icon { width: 30px; height: 30px; font-size: 0.9rem; }
+            .word { font-size: 1.5rem; }
+            .word.script { font-size: 2.2rem; }
+            .count-unit { min-width: 70px; padding: 0 10px; }
+            .count-num { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+             .timeline-content { width: 42%; }
+             .timeline-content h3 { font-size: 0.75rem; letter-spacing: 0; }
+        }
+    </style>
+</head>
+<body onclick="handleInteraction()">
+
+    <div id="bg-canvas"></div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="Recording 2026-04-09 174212.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-btn" class="music-control" onclick="toggleMusic(event)">
+        <i id="music-icon" class="fa-solid fa-music"></i>
+    </div>
+
+    <section id="section1">
+        <div class="intro-text">
+            <div class="name-group">
+                <span class="word" style="animation-delay: 0.3s;">Ma.</span>
+                <span class="word script" style="animation-delay: 0.7s;">Germaine</span>
+                <span class="word script" style="animation-delay: 1.1s;">Elijah</span>
+                <span class="word" style="animation-delay: 1.5s;">M.</span>
+                <span class="word script" style="animation-delay: 1.9s;">Viray</span>
+            </div>
+            
+            <div class="celebration-group" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%;">
+                <span class="word" style="animation-delay: 3.8s; font-size: 1.8rem;">18th</span>
+                <span class="word" style="animation-delay: 4.2s; font-size: 1.8rem;">Celebration</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="main-content">
+        
+        <section id="section2">
+            <h2 class="reveal hero-date">4,22,2026</h2>
+            <div class="reveal date-divider"></div>
+            <h1 class="reveal hero-name">Ma. Germaine Elijah, M. Viray</h1>
+            <div class="gold-frame reveal hero-frame" style="max-width: 380px; margin: 0 auto; border-radius: 15px;"><img src="p.jpg.jpg"></div>
+            <p class="reveal hero-script">Celebrating 18 Years of Grace</p>
+            
+            <div class="countdown-wrap reveal">
+                <div id="timer" class="countdown"></div>
+                <div class="countdown-footer-line"></div>
+            </div>
+
+            <div class="reveal hero-venue-block">
+                <div class="heading-line">
+                    <div class="line-segment"></div>
+                    <h2>The Venue</h2>
+                    <div class="line-segment right"></div>
+                </div>
+                <p class="hero-venue-text">Balai Manlapaz, San Vicente,<br>Apalit, Pampanga</p>
+                <a href="https://www.google.com/maps/dir//Balai+Manlapaz,+San+Vicente+Apalit,+Pampanga/@14.9452427,120.725916,15z" target="_blank" class="gold-btn" style="border-radius: 50px;">
+                    <i class="fa-solid fa-location-arrow"></i> View on Maps
+                </a>
+            </div>
+        </section>
+
+        <section id="video-feature">
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>The Journey</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <p class="script reveal" style="font-size: 1.8rem; margin-top: 10px;">A Pre-Debut Premiere</p>
+            <div class="reveal">
+                <div class="video-container" style="border-radius: 20px;">
+                    <video id="pre-debut-video" autoplay muted loop playsinline controls>
+                        <source src="ELIJAH SAVE THE DATE (2).mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section id="section3" style="padding-left: 0; padding-right: 0; overflow: hidden; min-height: auto;">
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>Pre-Debut Gallery</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <div class="reveal gallery-divider"></div>
+   
+            <div class="gallery-container gallery-scroll reveal" data-speed="2.0" data-direction="rtl">
+                <div class="gallery-track">
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="p1.jpg.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="p2.jpg.jpg"></div>
+                    <div class="gallery-item size-sq" style="border-radius: 12px;"><img src="p3.jpg.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="p4.jpg.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="p5.jpg.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="p6.jpg.jpg"></div>
+                    <div class="gallery-item size-sq" style="border-radius: 12px;"><img src="p7.jpg.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="p8.jpg.jpg"></div>
+                </div>
+            </div>
+
+            <div class="gallery-container gallery-scroll reveal" data-speed="2.0" data-direction="ltr">
+                <div class="gallery-track">
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="666523627_1465838212006317_3058476815114632502_n.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="666710117_1465837155339756_5872736609119516609_n.jpg"></div>
+                    <div class="gallery-item size-sq" style="border-radius: 12px;"><img src="667345911_1465836472006491_4813951362622428679_n.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="667391572_1465829645340507_3156933273718003075_n.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="667634533_1465835055339966_5213822856547478828_n.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="668147351_1465835475339924_940770457575534000_n.jpg"></div>
+                </div>
+            </div>
+
+            <div class="gallery-container gallery-scroll reveal" data-speed="2.0" data-direction="rtl">
+                <div class="gallery-track">
+                    <div class="gallery-item size-sq" style="border-radius: 12px;"><img src="668492806_1465825638674241_9081374014990100216_n.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="668574752_1465826388674166_3834844522797146840_n.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="668653492_1465837278673077_7855803330609882174_n.jpg"></div>
+                    <div class="gallery-item size-sq" style="border-radius: 12px;"><img src="668727148_1465825892007549_4885601253719387826_n.jpg"></div>
+                    <div class="gallery-item size-v" style="border-radius: 12px;"><img src="p1.jpg.jpg"></div>
+                    <div class="gallery-item size-h" style="border-radius: 12px;"><img src="p5.jpg.jpg"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-timeline">
+            <div class="horizontal-divider reveal"></div>
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>Event Timeline</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <div class="reveal timeline-divider"></div>
+
+            <div class="timeline-container">
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-door-open"></i></div>
+                    <div class="timeline-content"><h3>4:00 PM</h3><p>Guest Arrival & Registration</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="timeline-content"><h3>5:00 PM</h3><p>Entrance</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-gift"></i></div>
+                    <div class="timeline-content"><h3>5:30 PM</h3><p>The 18 Roses</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-wand-sparkles"></i></div>
+                    <div class="timeline-content"><h3>6:00 PM</h3><p>The 18 Candles</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <div class="timeline-content"><h3>7:00 PM</h3><p>Dinner</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="timeline-content"><h3>8:00 PM</h3><p>The 18 Blue Bills</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                    <div class="timeline-content"><h3>9:00 PM</h3><p>The 18 Shots</p></div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-icon"><i class="fa-solid fa-moon"></i></div>
+                    <div class="timeline-content"><h3>10:00 PM</h3><p>End of Program & Party</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section4">
+            <div class="horizontal-divider reveal"></div>
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>The Royal Program</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <div class="reveal program-divider"></div>
+            
+            <div class="program-list">
+                <div class="program-card reveal" onclick="openModal('18 Gifts')"><i class="fa-solid fa-box-open" style="font-size:2rem;color:var(--gold)"></i><div><h3>18 Gifts</h3><small>Tap to unfold</small></div></div>
+                <div class="program-card reveal" onclick="openModal('18 Candles')"><i class="fa-solid fa-wand-sparkles" style="font-size:2rem;color:var(--gold)"></i><div><h3>18 Candles</h3><small>Tap to unfold</small></div></div>
+                <div class="program-card reveal" onclick="openModal('18 Roses')"><i class="fa-solid fa-certificate" style="font-size:2rem;color:var(--gold)"></i><div><h3>18 Roses</h3><small>Tap to unfold</small></div></div>
+                <div class="program-card reveal" onclick="openModal('18 Blue Bills')"><i class="fa-solid fa-hand-holding-dollar" style="font-size:2rem;color:var(--gold)"></i><div><h3>18 Blue Bills</h3><small>Tap to unfold</small></div></div>
+                <div class="program-card reveal" onclick="openModal('18 Shots')"><i class="fa-solid fa-wine-glass" style="font-size:2rem;color:var(--gold)"></i><div><h3>18 Shots</h3><small>Tap to unfold</small></div></div>
+            </div>
+        </section>
+
+        <section style="min-height: auto; padding: 60px 20px;">
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>Dress Code</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <div class="info-card reveal">
+                <i class="fa-solid fa-user-tie" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;"></i>
+                <p>Guest are encouraged to wear semi-formal with the shades of Black, White, Ivory, Cream, Light Brown and Navy Blue</p>
+                <div class="palette-container">
+                    <div class="color-circle" style="background-color: #000000;" title="Black"></div>
+                    <div class="color-circle" style="background-color: #FFFFFF;" title="White"></div>
+                    <div class="color-circle" style="background-color: #FFFFF0;" title="Ivory"></div>
+                    <div class="color-circle" style="background-color: #FFFDD0;" title="Cream"></div>
+                    <div class="color-circle" style="background-color: #B5651D;" title="Light Brown"></div>
+                    <div class="color-circle" style="background-color: #000080;" title="Navy Blue"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section style="min-height: auto; padding: 60px 20px;">
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>Gift Guide</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <div class="info-card reveal">
+                <i class="fa-solid fa-gift" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;"></i>
+                <p>The most important thing to me is having you there to celebrate my special day—your presence is truly the greatest gift. However, if you'd like to bring something, any surprise will be warmly appreciated and received with sincere gratitude. If you prefer a little guidance, I would love items such as clothes, heels or sandals (size 39/40), jewelry, or bags. Thank you so much for your love and thoughtfulness!</p>
+            </div>
+        </section>
+
+        <section id="section-rsvp">
+            <div class="heading-line reveal">
+                <div class="line-segment"></div>
+                <h2>RSVP</h2>
+                <div class="line-segment right"></div>
+            </div>
+            <form action="https://formspree.io/f/xbdpnkqg" method="POST" class="rsvp-form reveal">
+                <input type="text" name="name" placeholder="Your Full Name" required style="border-radius: 10px;">
+                <input type="number" name="guest_count" placeholder="Number of Guests" required style="border-radius: 10px;">
+                <button type="submit" class="gold-btn" style="border-radius: 50px;">Confirm Attendance</button>
+            </form>
+            <h1 class="reveal" style="font-size: 3.5rem; margin-top: 80px;">Thank You</h1>
+        </section>
+    </div>
+
+    <div id="programModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 id="modalTitle" style="margin-bottom: 25px; font-family: 'Playfair Display', serif; text-align: center;">Program</h2>
+            <ul id="modalList"></ul>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const audio = document.getElementById('bg-music');
+        const video = document.getElementById('pre-debut-video');
+        let isPlaying = false;
+        let interacted = false;
+
+        const eighteenGifts = [
+            "Jewell Kim Mamangun", "Arthea Sonza", "Leon Okudaira", "Charlette Macalino", 
+            "Crisha Macalino", "Kleincel Sadsad", "Caye Cabunton", "Diane Yumang", 
+            "Christine Ocampo", "Sorro Manansala", "Lourish Martin", "Jillian Tioco", 
+            "Alexandra Viray", "Mariel Viray", "Jomhar Mendoza", "Andrea Sunga", 
+            "Karla Mae Arellano", "Juliana Claire Espiritu"
+        ];
+
+        const eighteenCandles = [
+            "Angel Cortez", "Christine Bagtas", "Hera de Castro", "Jewell Kim Mamangun",
+            "Arthea Sonza", "Khlouie Pineda", "Mikka Alfonso", "Cedrick Gutierrez",
+            "Clarence Salonga", "Leon Okudaira", "Rhinette Palao", "Erisse Nae Virgines",
+            "Ashley Wayne Manansala", "Virginia Viray", "Bing Flores", "Franchesca Viray",
+            "France Xyrille Viray", "Maibelle Viray"
+        ];
+        const eighteenRoses = [
+            "Freynold Flores", "Crisanto Santos", "Jefferson Bustos", "Michael Ace Viray",
+            "Lander Viray", "Aldrin Tioco", "Justine Tioco", "Jarren Ocampo",
+            "Louie Bustos", "Jayrald Balingit", "Juan Miguel Garcia", "Justine Garcia",
+            "Brandon Malicsi", "Ralph Viray", "Clarence Salonga", "Cedrick Gutierrez",
+            "Leon Okudaira", "Jesus Viray"
+        ];
+
+        const eighteenBlueBills = [
+            "Mark Ramos", "Albert Gooc", "Val Viray", "Serio Navarro",
+            "Ogie Roman", "Mylene Viray", "Faustino Caparas", "Crispin Macalino",
+            "Jack Ocampo", "Edmon Mallari", "Aslea Leo Manansala", "Marian Sunga",
+            "Karljess Gacad", "Ynes Guintu", "Diana Guintu", "Edith Bonifacio",
+            "Rocky Viray", "Jefferson Yumang"
+        ];
+
+        const eighteenShots = [
+            "Justine Viray", "Louie Bustos", "Sorro Manansala", "Jenica Bustos",
+            "Maibelle Viray", "Criselda Manalang", "Art Jestin Cunanan", "Aldrin tioco",
+            "Jerome Ocampo", "Michael Ace Viray", "jaymiel Agustine", "Charles Nuqui",
+            "Red Ariap", "Ashton Paule", "Renmel Velasco", "Cedrick Gutierrez",
+            "Clarence Salonga", "Ralph Viray"
+        ];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 10 + 8 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 4 + 6 + 's';
+            canvas.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 10000);
+        }
+
+        function createGoldDust() {
+            const dust = document.createElement('div');
+            dust.className = 'gold-dust';
+            dust.style.left = Math.random() * 100 + 'vw';
+            dust.style.top = Math.random() * 100 + 'vh';
+            dust.style.width = Math.random() * 3 + 1 + 'px';
+            dust.style.height = dust.style.width;
+            dust.style.animationDuration = Math.random() * 2 + 2 + 's';
+            canvas.appendChild(dust);
+            setTimeout(() => { dust.remove(); }, 4000);
+        }
+
+        function toggleMusic(event) {
+            if (event) event.stopPropagation();
+            const icon = document.getElementById('music-icon');
+            if (!isPlaying) { 
+                audio.play();
+                icon.className = 'fa-solid fa-pause'; 
+                isPlaying = true; 
+            } else { 
+                audio.pause();
+                icon.className = 'fa-solid fa-music'; 
+                isPlaying = false; 
+            }
+        }
+
+        function handleInteraction() {
+            if (!interacted) {
+                interacted = true;
+                audio.play().then(() => {
+                    isPlaying = true;
+                    document.getElementById('music-icon').className = 'fa-solid fa-pause';
+                }).catch(e => console.log("Audio play blocked", e));
+                video.play().catch(e => console.log("Video play blocked", e));
+            }
+        }
+
+        window.addEventListener('load', () => {
+            video.muted = true;
+            video.play().catch(() => {});
+
+            setTimeout(() => {
+                const section1 = document.getElementById('section1');
+                const mainContent = document.getElementById('main-content');
+                 
+                audio.play().then(() => {
+                    isPlaying = true;
+                    document.getElementById('music-icon').className = 'fa-solid fa-pause';
+                }).catch(() => {});
+
+                section1.style.opacity = '0';
+                mainContent.style.display = 'block';
+                
+                setTimeout(() => {
+                    section1.style.display = 'none';
+                    mainContent.style.opacity = '1';
+                    document.getElementById('music-btn').style.display = 'flex';
+                    document.getElementById('bg-canvas').style.opacity = '0.6';
+                    setInterval(createPetal, 1200);
+                    setInterval(createGoldDust, 300);
+                    setupAllGalleries();
+                    handleReveal();
+                }, 2500);
+            }, 8000); 
+        });
+
+        function setupAllGalleries() {
+            const galleries = document.querySelectorAll('.gallery-scroll');
+            galleries.forEach((container) => {
+                const track = container.querySelector('.gallery-track');
+                const items = Array.from(track.children);
+                const speed = parseFloat(container.dataset.speed);
+                const direction = container.dataset.direction;
+                items.forEach(item => track.appendChild(item.cloneNode(true)));
+    
+                let scrollPos = 0;
+                let isPaused = false;
+                let isDragging = false;
+                let startX, currentScrollLeft;
+                function animate() {
+                    if (!isPaused && !isDragging) {
+                        const firstHalfWidth = track.scrollWidth / 2;
+                        if (direction === 'rtl') {
+                            scrollPos += speed;
+                            if (scrollPos >= firstHalfWidth) scrollPos = 0;
+                        } else {
+                            scrollPos -= speed;
+                            if (scrollPos <= 0) scrollPos = firstHalfWidth;
+                        }
+                        track.style.transform = `translateX(-${scrollPos}px)`;
+                    }
+                    requestAnimationFrame(animate);
+                }
+                container.addEventListener('mouseenter', () => isPaused = true);
+                container.addEventListener('mouseleave', () => isPaused = false);
+                container.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    startX = e.pageX;
+                    currentScrollLeft = scrollPos;
+                    container.style.cursor = 'grabbing';
+                });
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                    container.style.cursor = 'grab';
+                });
+                window.addEventListener('mousemove', (e) => {
+                    if(!isDragging) return;
+                    e.preventDefault();
+                    const walk = (e.pageX - startX);
+                    scrollPos = currentScrollLeft - walk;
+                    const half = track.scrollWidth / 2;
+                    if(scrollPos < 0) scrollPos = half;
+                    if(scrollPos > half) scrollPos = 0;
+                    track.style.transform = `translateX(-${scrollPos}px)`;
+                });
+                requestAnimationFrame(animate);
+            });
+        }
+
+        function openModal(title) {
+            const modal = document.getElementById('programModal');
+            const list = document.getElementById('modalList');
+            document.getElementById('modalTitle').innerText = title;
+            list.innerHTML = "";
+            let currentList;
+            if (title === '18 Gifts') currentList = eighteenGifts;
+            else if (title === '18 Candles') currentList = eighteenCandles;
+            else if (title === '18 Roses') currentList = eighteenRoses;
+            else if (title === '18 Blue Bills') currentList = eighteenBlueBills;
+            else if (title === '18 Shots') currentList = eighteenShots;
+            else currentList = Array(18).fill("Guest Name");
+            
+            currentList.forEach((name, index) => {
+                let li = document.createElement('li');
+                li.innerText = name;
+                li.style.opacity = "0";
+                li.style.transform = "translateY(15px)";
+                li.style.filter = "blur(5px)";
+                li.style.transition = "all 0.6s cubic-bezier(0.22, 1, 0.36, 1) " + (index * 0.08) + "s";
+                list.appendChild(li);
+            });
+            modal.style.display = 'flex';
+            setTimeout(() => { 
+                modal.classList.add('active'); 
+                setTimeout(() => {
+                    list.querySelectorAll('li').forEach(li => {
+                        li.style.opacity = "1";
+                        li.style.transform = "translateY(0)";
+                        li.style.filter = "blur(0px)";
+                    });
+                }, 400);
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('programModal');
+            modal.classList.remove('active');
+            setTimeout(() => { modal.style.display = 'none'; }, 800);
+        }
+
+        function handleReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((el) => {
+                const revealTop = el.getBoundingClientRect().top;
+                if (revealTop < window.innerHeight - 80) el.classList.add('active');
+            });
+        }
+
+        window.addEventListener('scroll', handleReveal);
+
+        const target = new Date("April 22, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = target - now;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("timer").innerHTML = `
+                <div class="count-unit"><span class="count-num">${d}</span><span class="count-label">Days</span></div>
+                <div class="divider"></div>
+                <div class="count-unit"><span class="count-num">${h}</span><span class="count-label">Hours</span></div>
+                <div class="divider"></div>
+                <div class="count-unit"><span class="count-num">${m}</span><span class="count-label">Mins</span></div>
+                <div class="divider"></div>
+                <div class="count-unit"><span class="count-num">${s}</span><span class="count-label">Secs</span></div>
+            `;
+        }, 1000);
+    </script>
+</body>
+</html>
